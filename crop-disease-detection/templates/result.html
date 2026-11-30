@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detection Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Detection Result</h1>
+        <div class="result-image">
+            <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Uploaded leaf" />
+        </div>
+        <p class="prediction">
+            <strong>Predicted Disease:</strong> {{ predicted_class }}<br/>
+            <strong>Confidence:</strong> {{ (confidence * 100) | round(2) }}%
+        </p>
+        <a href="{{ url_for('index') }}" class="button">Try Another Image</a>
+    </div>
+</body>
+</html>
